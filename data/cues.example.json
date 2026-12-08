@@ -1,0 +1,82 @@
+{
+  "title": "새 공연",
+  "scenes": [
+    {
+      "id": "opening",
+      "name": "1장 · 시작",
+      "background": "backgrounds/black.png"
+    },
+    {
+      "id": "courtyard",
+      "name": "2장 · 마당",
+      "background": "backgrounds/blue-stage.png"
+    }
+  ],
+  "cues": [
+    {
+      "id": 1,
+      "scene": "opening",
+      "actor": "",
+      "chinese": "",
+      "pronunciation": "",
+      "subtitle": "",
+      "action": "공연 시작 전 대기",
+      "blackout": true
+    },
+    {
+      "id": 2,
+      "scene": "opening",
+      "actor": "배우 A",
+      "chinese": "大家好。",
+      "pronunciation": "Dàjiā hǎo.",
+      "subtitle": "안녕하세요.",
+      "action": ""
+    },
+    {
+      "id": 3,
+      "scene": "opening",
+      "actor": "배우 B",
+      "chinese": "我们开始吧。",
+      "pronunciation": "Wǒmen kāishǐ ba.",
+      "subtitle": "시작할까요?",
+      "action": ""
+    },
+    {
+      "id": 4,
+      "scene": "opening",
+      "actor": "배우 A",
+      "chinese": "好，走吧。",
+      "pronunciation": "Hǎo, zǒu ba.",
+      "subtitle": "좋아, 가자.",
+      "action": ""
+    },
+    {
+      "id": 5,
+      "scene": "opening",
+      "actor": "",
+      "chinese": "",
+      "pronunciation": "",
+      "subtitle": "",
+      "action": "장면 전환",
+      "blackout": true
+    },
+    {
+      "id": 6,
+      "scene": "courtyard",
+      "actor": "배우 B",
+      "chinese": "我们到了。",
+      "pronunciation": "Wǒmen dào le.",
+      "subtitle": "다 왔어요.",
+      "action": ""
+    },
+    {
+      "id": 7,
+      "scene": "courtyard",
+      "actor": "배우 A",
+      "chinese": "你看，天亮了。",
+      "pronunciation": "Nǐ kàn, tiān liàng le.",
+      "subtitle": "봐요, 날이 밝았어요.",
+      "action": ""
+    }
+  ]
+}

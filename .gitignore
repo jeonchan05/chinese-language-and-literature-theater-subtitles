@@ -1,0 +1,20 @@
+node_modules/
+.DS_Store
+*.log
+.omx/
+backups/
+*.backup
+*.tmp
+data/backgrounds/before-*/
+data/backgrounds/*-before-*.png
+data/cues.before-*.json
+
+# Local production files
+/data/cues.json
+/data/backgrounds/*
+!/data/backgrounds/README.md
+!/data/backgrounds/black.png
+!/data/backgrounds/blue-stage.png
+/data/private/
+/.env
+/.env.*

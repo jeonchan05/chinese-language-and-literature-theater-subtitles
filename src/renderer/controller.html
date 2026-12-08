@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stage Cue Controller</title>
+    <link rel="stylesheet" href="./stage.css" />
+  </head>
+  <body class="controller-shell">
+    <main class="controller" aria-live="polite">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">원어연극 자막</p>
+          <h1 id="showTitle">Stage Cue</h1>
+        </div>
+        <div class="status-row" aria-label="시스템 상태">
+          <span id="projectorStatus" class="status-pill">PROJECTOR</span>
+          <span id="displayStatus" class="status-pill muted">DISPLAY</span>
+          <span id="saveStatus" class="status-pill muted">SAVE</span>
+        </div>
+      </section>
+
+      <section class="editor-toolbar" aria-label="화면과 대본 편집"><button id="editButton" type="button">편집</button><button id="saveEditButton" class="primary" type="button" hidden>저장</button><button id="cancelEditButton" type="button" hidden>취소</button><button id="controllerFullscreenButton" type="button">운영자 전체화면</button><span id="editHelp">편집을 누르면 대본 영역을 클릭해 수정할 수 있습니다.</span></section>
+      <p id="errorLine" class="error-line" role="status" aria-live="assertive" hidden></p>
+
+      <section class="cue-board">
+        <article class="selected-panel unified-cue-panel">
+          <div class="panel-heading unified-heading">
+            <div><span class="label" id="selectedPanelLabel">대본 · 선택</span><strong id="selectedCueId">-</strong></div>
+            <div class="live-cue-status"><span class="label" id="livePanelLabel">송출</span><strong id="liveCueId">-</strong></div>
+          </div>
+          <span class="label selected-source-label">중국어 원문</span>
+          <p id="selectedSubtitle" class="subtitle-preview empty" lang="zh">Cue를 불러오는 중</p>
+          <div class="pronunciation-block">
+            <span class="label">한어병음</span>
+            <p id="selectedPronunciation" lang="zh-Latn">-</p>
+          </div>
+          <div id="fontSizeControls" class="font-size-controls" hidden><label for="cueFontSize">이 카드의 자막 크기 <output id="cueFontSizeValue">100%</output></label><input id="cueFontSize" type="range" min="50" max="150" step="5" value="100"><button id="resetFontSize" type="button">기본 크기</button><small>선택한 카드만 적용 · 긴 자막은 크기를 줄여주세요.</small></div>
+          <dl class="detail-list">
+            <div>
+              <dt>배우명</dt>
+              <dd id="selectedActor">-</dd>
+            </div>
+            <div>
+              <dt>한국어 자막</dt>
+              <dd id="selectedChinese">-</dd>
+            </div>
+            <div id="selectedActionRow" class="cue-action" hidden>
+              <dt>넘김 메모</dt>
+              <dd id="selectedAction"></dd>
+            </div>
+          </dl>
+          <section class="next-language-preview" aria-label="다음 Cue 한자와 병음 미리보기">
+            <div class="panel-heading"><span class="label">다음 Cue 미리보기</span><strong id="nextLanguageCueId">-</strong></div>
+            <span class="label">한자 · 중국어 원문</span>
+            <p id="nextChinese" class="next-chinese" lang="zh">-</p>
+            <span class="label">한어병음</span>
+            <p id="nextPronunciation" class="next-pronunciation" lang="zh-Latn">-</p>
+          </section>
+        </article>
+
+        <aside class="scene-panel">
+          <label id="sceneSelectLabel" hidden>선택 Cue의 장면<select id="cueSceneSelect"></select></label>
+          <div id="livePreview" class="live-preview">
+            <img id="livePreviewImage" alt="현재 프로젝터 송출 화면" hidden />
+            <span id="livePreviewMessage">송출 화면 연결 중</span>
+          </div>
+          <div class="scene-preview" id="scenePreview">
+            <span id="scenePreviewFallback">NO IMAGE</span>
+          </div>
+          <div class="scene-caption">
+            <span class="label" id="scenePanelLabel">송출 배경</span>
+            <strong id="selectedScene">-</strong>
+          </div>
+          <section class="live-cue-summary" aria-label="현재 송출 정보">
+            <p id="liveSubtitle" class="subtitle-preview empty" hidden>대기 중</p>
+            <span id="liveActor" hidden>-</span>
+            <dl class="meta-grid">
+              <div><dt>송출 배경</dt><dd id="liveScene">-</dd></div>
+              <div><dt>송출 상태</dt><dd id="hideState">-</dd></div>
+            </dl>
+          </section>
+        <button id="backgroundButton" type="button" hidden>배경 이미지 선택</button><p id="sceneEditHelp" class="help-line" hidden>장면 이름·이미지는 같은 장면의 모든 Cue에 적용됩니다.</p></aside>
+      </section>
+
+      <section class="controls" aria-label="Cue 조작">
+        <div class="chapter-jumps" aria-label="장 이동">
+          <span class="label">장 이동</span>
+          <div class="chapter-buttons" id="chapterButtons"></div>
+        </div>
+        <button id="prevButton" type="button" title="이전 Cue" aria-label="이전 Cue">이전</button>
+        <button id="advanceButton" type="button" class="primary" title="송출 또는 다음 진행" aria-label="송출 또는 다음 진행">송출/다음</button>
+        <button id="nextButton" type="button" title="다음 Cue" aria-label="다음 Cue">다음</button>
+        <button id="hideButton" type="button" title="자막 숨김 전환" aria-label="자막 숨김 전환">숨김</button>
+        <label class="jump-box">
+          <span>Cue 번호</span>
+          <input id="jumpInput" inputmode="numeric" pattern="[0-9]*" autocomplete="off" />
+        </label>
+        <button id="jumpButton" type="button" title="Cue 번호 선택" aria-label="Cue 번호 선택">이동</button>
+        <button id="sendButton" type="button" title="선택 Cue 송출" aria-label="선택 Cue 송출">선택 송출</button>
+        <button id="openProjectorButton" type="button" title="프로젝터 창 열기" aria-label="프로젝터 창 열기">프로젝터</button>
+        <button id="fullscreenButton" type="button" title="프로젝터 전체화면" aria-label="프로젝터 전체화면">프로젝터 전체화면</button>
+      </section>
+
+      <p class="help-line">↑↓: 대본 탐색 · ←→: 이전/다음 즉시 송출 · Space: 선택 송출 후 다음 진행 · B: 자막 숨김/표시 · 숫자+Enter: 해당 Cue 선택 · Enter: 선택 송출</p>
+      <section class="cue-list" aria-label="Cue 목록">
+        <ol id="cueList"></ol>
+      </section>
+    </main>
+    <script src="./controller.js"></script>
+  </body>
+</html>

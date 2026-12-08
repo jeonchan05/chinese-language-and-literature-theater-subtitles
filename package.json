@@ -1,0 +1,16 @@
+{
+  "name": "stage-cue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "오프라인 원어연극 자막·배경 큐",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "check": "node scripts/check.js",
+    "smoke": "electron . --smoke-test"
+  },
+  "devDependencies": {
+    "electron": "45.6.1"
+  }
+}

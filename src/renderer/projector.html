@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stage Cue Projector</title>
+    <link rel="stylesheet" href="./stage.css" />
+  </head>
+  <body class="projector-shell">
+    <main class="projector-stage">
+      <div id="backgroundLayer" class="background-layer" aria-hidden="true"></div>
+      <div id="sceneAtmosphere" class="scene-atmosphere" aria-hidden="true" hidden><div class="scene-atmosphere-tone"></div><canvas></canvas></div>
+      <div id="towerClockLayer" class="tower-clock-layer" aria-hidden="true" hidden><svg id="towerClock" preserveAspectRatio="none" viewBox="0 0 200 200"><g id="towerHourHand"><path d="M96 112 L95 66 L100 42 L105 66 L104 112 Z" /></g><g id="towerMinuteHand"><path d="M97.5 115 L97 44 L100 15 L103 44 L102.5 115 Z" /></g><circle cx="100" cy="100" r="5" /></svg></div>
+      <div id="campfireEmbers" class="campfire-embers" aria-hidden="true" hidden>
+        <div id="campfireMeteors" class="campfire-meteors"></div>
+        <div id="campfireAtmosphere" class="campfire-atmosphere"><span class="campfire-glow"></span></div>
+      </div>
+      <div id="beachEffect" class="beach-effect" hidden>
+        <canvas id="beachWaves" aria-hidden="true"></canvas>
+        <div class="beach-time" role="img" aria-label="남은 시간">
+          <span class="beach-time-text" aria-hidden="true"><span class="beach-time-number"></span><span class="beach-time-unit">시간</span></span>
+        </div>
+      </div>
+      <div id="festivalEffect" class="festival-effect" hidden>
+        <div class="beach-time festival-time" role="img" aria-label="남은 시간">
+          <span class="beach-time-text" aria-hidden="true"><span class="beach-time-number"></span><span class="beach-time-unit">시간</span></span>
+        </div>
+      </div>
+      <div id="windowEffect" class="window-effect" aria-hidden="true" hidden><div id="windowFrame"><div class="window-pane left-pane"><img src="../../assets/effects/window-sash.png" alt=""></div><div class="window-pane right-pane"><img src="../../assets/effects/window-sash.png" alt=""></div></div></div>
+      <div id="portalLayer" class="portal-layer" aria-hidden="true"><canvas id="goldenPortal"></canvas></div>
+      <div id="sceneDimmer" class="scene-dimmer" aria-hidden="true"></div>
+      <div class="subtitle-layer">
+        <p id="projectorChinese" class="projector-subtitle" lang="zh"></p>
+        <p id="projectorSubtitle" class="projector-subtitle"></p>
+      </div>
+    </main>
+    <button id="projectorFullscreenButton" class="projector-fullscreen-button" type="button">전체화면 · F</button>
+    <script src="./portal.js"></script>
+    <script src="./beach.js"></script>
+    <script src="./clock.js"></script>
+    <script src="./atmosphere.js"></script>
+    <script src="./projector.js"></script>
+  </body>
+</html>
